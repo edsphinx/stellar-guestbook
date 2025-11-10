@@ -1,0 +1,34 @@
+{
+  "name": "stellar-guestbook-example",
+  "version": "0.1.0",
+  "description": "A production-ready guestbook smart contract for Stellar Soroban",
+  "author": "ContractForge Team",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/edsphinx/stellar-scaffold-example"
+  },
+  "keywords": [
+    "stellar",
+    "soroban",
+    "smart-contract",
+    "blockchain",
+    "guestbook",
+    "social",
+    "messaging",
+    "scaffold-stellar",
+    "contractforge"
+  ],
+  "scripts": {
+    "build": "cargo build --target wasm32-unknown-unknown --release",
+    "test": "cargo test",
+    "deploy:local": "stellar contract deploy --source me --network local --wasm target/wasm32-unknown-unknown/release/guestbook.wasm",
+    "deploy:testnet": "stellar contract deploy --source testnet-user --network testnet --wasm target/wasm32-unknown-unknown/release/guestbook.wasm",
+    "network:start": "stellar network start local",
+    "network:stop": "stellar network stop local",
+    "bindings": "stellar contract bindings typescript --output-dir ./packages/guestbook"
+  },
+  "workspaces": [
+    "packages/*"
+  ]
+}

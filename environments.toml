@@ -1,0 +1,39 @@
+### Development environment configuration
+[development.network]
+rpc-url = "http://localhost:8000/rpc"
+network-passphrase = "Standalone Network ; February 2017"
+run-locally = true
+
+[[development.accounts]]
+name = "me"
+default = true
+
+[development.contracts.guestbook]
+client = true
+constructor_args = """
+--admin me
+"""
+
+### Staging environment configuration
+[staging.network]
+rpc-url = "https://soroban-testnet.stellar.org"
+network-passphrase = "Test SDF Network ; September 2015"
+
+[[staging.accounts]]
+name = "testnet-user"
+default = true
+
+[staging.contracts]
+# guestbook = { id = "C123..." }
+
+### Production environment configuration
+[production.network]
+rpc-url = "https://soroban-rpc.mainnet.stellar.gateway.fm"
+network-passphrase = "Public Global Stellar Network ; September 2015"
+
+[[production.accounts]]
+name = "production-account"
+default = true
+
+[production.contracts]
+# guestbook = { id = "C987..." }
